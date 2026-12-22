@@ -21,8 +21,10 @@ export const metadata: Metadata = {
   title: "Ronan SAT | Break Your Score Ceiling",
   description:
     "The most intuitive, beautifully designed SAT study suite on the internet.",
+  // No `icon` entry and no app/icon.png: /brand/favicon.js owns the
+  // <link rel="icon"> tag and deletes any other one it finds. If React rendered
+  // one too, React would crash later trying to remove a node that is gone.
   icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
     apple: [{ url: "/apple-icon.png", type: "image/png" }],
   },
 };
