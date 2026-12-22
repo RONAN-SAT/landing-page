@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import SiteNav from "@/components/landing/SiteNav";
 import SiteFooter from "@/components/landing/SiteFooter";
 import { FacebookIcon } from "@/components/landing/icons";
-import { SEATS_TOTAL, SEATS_TAKEN } from "@/lib/seats";
+import { SEATS_TOTAL, SEATS_TAKEN, SEATS_DROPPED } from "@/lib/seats";
 import {
   Target,
   Plane,
@@ -26,12 +26,13 @@ import {
   Wallet,
   CalendarClock,
   CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 
 // Registration form link — update when the form is ready.
-const REGISTER_URL =
+export const REGISTER_URL =
   "https://learn.ronansat.com/forms/frm_2cb1a99f4680420f83fb2862cdc34031";
-const TEACHER_FB_URL = "https://www.facebook.com/TVMDrh";
+export const TEACHER_FB_URL = "https://www.facebook.com/TVMDrh";
 
 // This component is shared (near-symlinked) between two classes that run as
 // the same cohort and only differ in name/emphasis:
@@ -88,6 +89,8 @@ const copy = {
   },
 } as const;
 
+const NEW_CLASS_URL = "/classes/foundation-thang-3";
+
 const DaNangHero = ({ variant }: { variant: ClassVariant }) => {
   const c = copy[variant];
   const BadgeIcon = c.heroBadgeIcon;
@@ -102,6 +105,20 @@ const DaNangHero = ({ variant }: { variant: ClassVariant }) => {
       </motion.div>
 
       <div className="max-w-5xl mx-auto text-center">
+        <div className="mb-8">
+          <Link
+            href={NEW_CLASS_URL}
+            className="group inline-flex items-center gap-2 bg-white border-2 border-[#0f0e0e] rounded-full pl-1.5 pr-4 py-1.5 brutal-shadow-sm transition-transform hover:-translate-y-0.5"
+          >
+            <span className="bg-[#FBDAE3] border-2 border-[#0f0e0e] rounded-full px-2.5 py-0.5 text-xs font-black uppercase tracking-wider">
+              Mới
+            </span>
+            <span className="text-sm font-bold">
+              Đăng ký giữ chỗ lớp tháng 3
+            </span>
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -131,11 +148,11 @@ const DaNangHero = ({ variant }: { variant: ClassVariant }) => {
         </p>
 
         <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href={REGISTER_URL} className="group relative w-full sm:w-auto">
+          <Link href={NEW_CLASS_URL} className="group relative w-full sm:w-auto">
             <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3"></div>
             <div className="relative flex items-center justify-center gap-2 bg-[#BCCE75] border-4 border-[#0f0e0e] px-8 py-5 rounded-2xl text-xl font-bold font-display uppercase tracking-wide transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1">
               <CheckCircle2 className="w-6 h-6" />
-              Đăng ký ngay
+              Đăng ký giữ chỗ
             </div>
           </Link>
           <Link href="#how" className="group relative w-full sm:w-auto">
@@ -553,7 +570,7 @@ const RealExamSection = () => {
   );
 };
 
-const TeacherSection = () => {
+export const TeacherSection = () => {
   return (
     <section className="py-24 px-6 max-w-5xl mx-auto">
       <motion.div
@@ -632,7 +649,8 @@ const TeacherSection = () => {
 };
 
 const SeatsSection = () => {
-  const pct = Math.round((SEATS_TAKEN / SEATS_TOTAL) * 100);
+  const takenPct = (SEATS_TAKEN / SEATS_TOTAL) * 100;
+  const droppedPct = (SEATS_DROPPED / SEATS_TOTAL) * 100;
   return (
     <section className="pb-24 px-6 max-w-5xl mx-auto">
       <motion.div
@@ -646,26 +664,43 @@ const SeatsSection = () => {
         </h2>
         <p className="mt-4 text-lg font-medium text-[#0f0e0e]/80 max-w-xl mx-auto">
           Mỗi lớp giới hạn {SEATS_TOTAL} học sinh để giáo viên kèm sát từng bạn.
-          Lớp hiện tại đã có {SEATS_TAKEN} học viên.
+          Lớp hiện có {SEATS_TAKEN} học viên và đã dừng nhận học sinh.
         </p>
 
         <div className="mt-10 max-w-md mx-auto">
-          <div className="flex justify-between items-end mb-2 font-display font-black uppercase">
+          <div className="flex justify-between items-center mb-2 font-display font-black uppercase">
             <span className="text-2xl">
               {SEATS_TAKEN}/{SEATS_TOTAL} chỗ
             </span>
-            <span className="text-sm text-[#0f0e0e]/70">
-              Còn {SEATS_TOTAL - SEATS_TAKEN} chỗ trống
+            <span className="text-sm bg-[#0f0e0e] text-white px-3 py-1 rounded-full">
+              Dừng nhận học sinh
             </span>
           </div>
-          <div className="h-6 bg-white border-4 border-[#0f0e0e] rounded-full overflow-hidden brutal-shadow-sm">
+          <div className="h-6 flex bg-white border-4 border-[#0f0e0e] rounded-full overflow-hidden brutal-shadow-sm">
             <motion.div
               initial={{ width: 0 }}
-              whileInView={{ width: `${pct}%` }}
+              whileInView={{ width: `${takenPct}%` }}
               viewport={{ once: true }}
               transition={{ duration: 0.9, ease: "easeOut" }}
               className="h-full bg-[#FBE1D3] border-r-4 border-[#0f0e0e]"
             />
+            <motion.div
+              initial={{ width: 0 }}
+              whileInView={{ width: `${droppedPct}%` }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.9, ease: "easeOut" }}
+              className="h-full bg-red-500"
+            />
+          </div>
+          <div className="mt-3 flex justify-between text-sm font-bold">
+            <span className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-[#FBE1D3] border-2 border-[#0f0e0e]" />
+              {SEATS_TAKEN} đang học
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-red-500 border-2 border-[#0f0e0e]" />
+              {SEATS_DROPPED} đã bị thôi học
+            </span>
           </div>
         </div>
       </motion.div>
@@ -738,18 +773,18 @@ const EnrollSection = () => {
             </span>
           </h2>
           <p className="mt-6 text-lg md:text-xl font-medium text-[#0f0e0e]/80 max-w-xl mx-auto">
-            Còn {SEATS_TOTAL - SEATS_TAKEN} chỗ trong lớp. Điền đơn đăng ký để
-            được xếp lộ trình, hoặc nhắn trực tiếp Mạnh Đức để được tư vấn.
+            Lớp hiện tại đã dừng nhận học sinh. Đăng ký giữ chỗ lớp tháng 3,
+            hoặc nhắn trực tiếp Mạnh Đức để được tư vấn.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
-              href={REGISTER_URL}
+              href={NEW_CLASS_URL}
               className="group relative w-full sm:w-auto"
             >
               <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3"></div>
               <div className="relative flex items-center justify-center gap-2 bg-[#BCCE75] border-4 border-[#0f0e0e] px-10 py-6 rounded-2xl text-xl md:text-2xl font-bold font-display uppercase tracking-wide transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1">
                 <CheckCircle2 className="w-7 h-7" />
-                Đăng ký ngay
+                Đăng ký giữ chỗ
               </div>
             </Link>
             <Link
