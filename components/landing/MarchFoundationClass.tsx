@@ -40,7 +40,7 @@ const stages: {
 }[] = [
   {
     title: "Mở đơn & nhận đăng ký",
-    body: "Điền đơn đăng ký giữ chỗ cho Lớp tháng 3 Foundation – Đà Nẵng. Đơn được nhận ngay bây giờ.",
+    body: "Điền đơn đăng ký giữ chỗ cho Lớp tháng 3 Foundation & Đà Nẵng. Đơn được nhận ngay bây giờ.",
     date: "22/12/2026",
     status: "current",
     icon: DoorOpen,
