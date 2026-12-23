@@ -120,7 +120,7 @@ const Hero = () => (
       </h1>
 
       <p className="mt-10 text-xl md:text-2xl max-w-2xl mx-auto font-medium text-[#0f0e0e]/80 text-balance">
-        Giáo viên Trần Vũ Mạnh Đức, 1590 SAT. Nhận đăng ký giữ chỗ ngay bây
+        Dạy bởi Mạnh Đức, admin Ronan SAT. Nhận đăng ký giữ chỗ ngay bây
         giờ.
       </p>
 

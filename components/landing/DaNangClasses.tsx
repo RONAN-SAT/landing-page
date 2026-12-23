@@ -8,6 +8,12 @@ import SiteFooter from "@/components/landing/SiteFooter";
 import { FacebookIcon } from "@/components/landing/icons";
 import { SEATS_TOTAL, SEATS_TAKEN, SEATS_DROPPED } from "@/lib/seats";
 import {
+  AffiliationLogos,
+  SAT_REPORT_SRC,
+  TEACHER_PROFILE_URL,
+  VINUNI_LETTER_SRC,
+} from "@/components/landing/teacher";
+import {
   Target,
   Plane,
   Clock,
@@ -592,48 +598,93 @@ export const TeacherSection = () => {
               Trần Vũ Mạnh Đức
             </h2>
             <p className="mt-3 text-xl font-bold text-[#0f0e0e]/80">
-              1590 SAT · Admin Ronan SAT
+              Founder, Admin Ronan SAT
             </p>
             <p className="mt-4 text-base md:text-lg font-medium text-gray-700 max-w-xl">
-              Trực tiếp xây dựng lộ trình và đứng lớp, đảm bảo mỗi học viên được
-              theo sát đến tận điểm số mục tiêu.
+              Tự học SAT trong 2 tháng, sau đó dạy lâu nay.
             </p>
-            <div className="mt-6 flex flex-col sm:flex-row items-start gap-5 bg-[#f4efe6] border-4 border-[#0f0e0e] rounded-3xl brutal-shadow p-5">
-              <Link
-                href="/teachers/tran-vu-manh-duc/vinuni-scholarship.png"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block shrink-0"
-              >
-                <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-2.5 group-hover:translate-y-2.5"></div>
-                <Image
-                  src="/teachers/tran-vu-manh-duc/vinuni-scholarship.png"
-                  alt="Thư mời nhập học kèm học bổng 100% học phí VinUni của Trần Vũ Mạnh Đức"
-                  width={160}
-                  height={226}
-                  className="relative w-32 sm:w-40 h-auto border-4 border-[#0f0e0e] rounded-2xl object-cover transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1"
-                />
-              </Link>
-              <div>
-                <div className="inline-flex items-center gap-2 bg-[#FBE1D3] text-[#0f0e0e] border-2 border-[#0f0e0e] px-3 py-1 rounded-full brutal-shadow-sm font-bold text-xs uppercase tracking-wider">
-                  <Trophy className="w-4 h-4" />
-                  Học bổng
+            <div className="mt-6 grid grid-cols-1 gap-5">
+              <div className="flex flex-col sm:flex-row items-start gap-5 bg-[#DBE8FB] border-4 border-[#0f0e0e] rounded-3xl brutal-shadow p-5">
+                <Link
+                  href={SAT_REPORT_SRC}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block shrink-0"
+                >
+                  <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-2.5 group-hover:translate-y-2.5"></div>
+                  <Image
+                    src={SAT_REPORT_SRC}
+                    alt="Bảng điểm SAT 1590 của Trần Vũ Mạnh Đức (790 Đọc và Viết, 800 Toán)"
+                    width={160}
+                    height={207}
+                    className="relative w-28 sm:w-32 h-auto border-4 border-[#0f0e0e] rounded-2xl object-cover bg-white transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1"
+                  />
+                </Link>
+                <div>
+                  <div className="inline-flex items-center gap-2 bg-white text-[#0f0e0e] border-2 border-[#0f0e0e] px-3 py-1 rounded-full brutal-shadow-sm font-bold text-xs uppercase tracking-wider">
+                    <BadgeCheck className="w-4 h-4" />
+                    Bảng điểm SAT
+                  </div>
+                  <h3 className="mt-3 text-2xl font-display font-black uppercase tracking-tight leading-tight">
+                    1590 / 1600
+                  </h3>
+                  <p className="mt-2 text-sm md:text-base font-medium text-gray-700">
+                    800 Toán, 790 Đọc và Viết, top 1% thí sinh (99th
+                    percentile). Thi ngày 27/08/2022. Nhấn vào ảnh để xem bảng
+                    điểm gốc.
+                  </p>
                 </div>
-                <h3 className="mt-3 text-2xl font-display font-black uppercase tracking-tight leading-tight">
-                  Học bổng 100% học phí VinUni
-                </h3>
-                <p className="mt-2 text-sm md:text-base font-medium text-gray-700">
-                  Trúng tuyển ngành Khoa học Máy tính (College of Engineering &
-                  Computer Science) kèm học bổng tài năng 100% học phí năm học
-                  2023–2024. Nhấn vào ảnh để xem thư mời gốc.
-                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row items-start gap-5 bg-[#f4efe6] border-4 border-[#0f0e0e] rounded-3xl brutal-shadow p-5">
+                <Link
+                  href={VINUNI_LETTER_SRC}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block shrink-0"
+                >
+                  <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-2.5 group-hover:translate-y-2.5"></div>
+                  <Image
+                    src={VINUNI_LETTER_SRC}
+                    alt="Thư mời nhập học kèm học bổng 100% học phí VinUni của Trần Vũ Mạnh Đức"
+                    width={160}
+                    height={226}
+                    className="relative w-28 sm:w-32 h-auto border-4 border-[#0f0e0e] rounded-2xl object-cover transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1"
+                  />
+                </Link>
+                <div>
+                  <div className="inline-flex items-center gap-2 bg-[#FBE1D3] text-[#0f0e0e] border-2 border-[#0f0e0e] px-3 py-1 rounded-full brutal-shadow-sm font-bold text-xs uppercase tracking-wider">
+                    <Trophy className="w-4 h-4" />
+                    Học bổng
+                  </div>
+                  <h3 className="mt-3 text-2xl font-display font-black uppercase tracking-tight leading-tight">
+                    Học bổng 100% học phí VinUni
+                  </h3>
+                  <p className="mt-2 text-sm md:text-base font-medium text-gray-700">
+                    Trúng tuyển VinUni kèm học bổng tài năng 100% học phí năm
+                    học 2023–2024. Nhấn vào ảnh để xem thư mời gốc.
+                  </p>
+                </div>
               </div>
             </div>
+            <div className="mt-8">
+              <p className="font-bold text-sm uppercase tracking-wider text-[#0f0e0e]/70 mb-3">
+                Làm việc và nghiên cứu cùng
+              </p>
+              <AffiliationLogos />
+            </div>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Link href={TEACHER_PROFILE_URL} className="group relative inline-block">
+                <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-2.5 group-hover:translate-y-2.5"></div>
+                <div className="relative flex items-center justify-center gap-2 bg-[#BCCE75] text-[#0f0e0e] border-4 border-[#0f0e0e] px-6 py-3 rounded-2xl font-bold font-display uppercase tracking-wide transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1">
+                  Xem thêm về giáo viên
+                  <ArrowRight className="w-5 h-5" />
+                </div>
+              </Link>
             <Link
               href={TEACHER_FB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-block mt-8"
+              className="group relative inline-block"
             >
               <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-2.5 group-hover:translate-y-2.5"></div>
               <div className="relative flex items-center justify-center gap-2 bg-[#DBE8FB] text-[#0f0e0e] border-4 border-[#0f0e0e] px-6 py-3 rounded-2xl font-bold font-display uppercase tracking-wide transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1">
@@ -641,6 +692,7 @@ export const TeacherSection = () => {
                 Facebook giáo viên
               </div>
             </Link>
+            </div>
           </div>
         </div>
       </motion.div>
