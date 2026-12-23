@@ -89,7 +89,7 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-10 text-xl md:text-2xl font-medium text-[#0f0e0e]/80 max-w-2xl text-balance"
         >
-          Chắc bạn đã biết đến mình.
+          Chắc bạn đã biết rồi.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -100,7 +100,7 @@ const Hero = () => {
           <Link href="/classes/foundation" className="group relative w-full sm:w-auto">
             <div className="absolute inset-0 bg-[#0f0e0e] rounded-2xl translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3"></div>
             <div className="relative flex items-center justify-center gap-2 bg-[#BCCE75] border-4 border-[#0f0e0e] px-7 py-4 rounded-2xl text-lg font-bold font-display uppercase tracking-wide transition-transform group-hover:-translate-y-1 group-hover:-translate-x-1">
-              Học cùng mình
+              Đăng ký học
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
