@@ -114,7 +114,7 @@ const Hero = () => (
         <br />
         <span className="relative inline-block mt-3">
           <span className="relative z-10 bg-[#FBDAE3] px-6 py-2 border-4 border-[#0f0e0e] rounded-2xl brutal-shadow-lg inline-block transform -rotate-2">
-            Foundation – Đà Nẵng
+            Foundation & Đà Nẵng
           </span>
         </span>
       </h1>
