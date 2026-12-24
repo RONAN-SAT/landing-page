@@ -8,6 +8,13 @@ import SiteFooter from "@/components/landing/SiteFooter";
 import { FacebookIcon } from "@/components/landing/icons";
 import { SEATS_TOTAL, SEATS_TAKEN, SEATS_DROPPED } from "@/lib/seats";
 import {
+  HeroStickers,
+  StickerCredits,
+  StickerSetProvider,
+  StickerSlot,
+} from "@/components/stickers/Sticker";
+import { daNangStickers } from "@/components/stickers/sets";
+import {
   AffiliationLogos,
   SAT_REPORT_SRC,
   TEACHER_PROFILE_URL,
@@ -101,16 +108,20 @@ const DaNangHero = ({ variant }: { variant: ClassVariant }) => {
   const c = copy[variant];
   const BadgeIcon = c.heroBadgeIcon;
   return (
-    <section className="relative pt-36 pb-20 px-6 overflow-hidden bg-grid-pattern">
-      <motion.div
-        animate={{ y: [0, -18, 0], rotate: [0, 6, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-28 right-10 md:right-24 w-28 h-28 bg-[#DBE8FB] rounded-3xl border-4 border-[#0f0e0e] brutal-shadow mix-blend-multiply flex items-center justify-center -z-10"
-      >
-        <GraduationCap className="w-12 h-12 text-[#0f0e0e]" />
-      </motion.div>
+    <section className="relative pt-36 pb-20 px-6 overflow-hidden">
+      {variant === "da-nang" ? (
+        <HeroStickers />
+      ) : (
+        <motion.div
+          animate={{ y: [0, -18, 0], rotate: [0, 6, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-28 right-10 md:right-24 w-28 h-28 bg-[#DBE8FB] rounded-3xl border-4 border-[#0f0e0e] brutal-shadow mix-blend-multiply flex items-center justify-center -z-10"
+        >
+          <GraduationCap className="w-12 h-12 text-[#0f0e0e]" />
+        </motion.div>
+      )}
 
-      <div className="max-w-5xl mx-auto text-center">
+      <div className="relative z-10 max-w-5xl mx-auto text-center">
         <div className="mb-8">
           <Link
             href={NEW_CLASS_URL}
@@ -225,7 +236,8 @@ const WhyNowSection = ({ variant }: { variant: ClassVariant }) => {
     },
   ];
   return (
-    <section className="py-24 px-6 max-w-7xl mx-auto">
+    <section className="relative py-24 px-6 max-w-7xl mx-auto">
+      <StickerSlot name="whyNow" />
       <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight text-balance mb-6">
         Tại sao là{" "}
         <span
@@ -279,7 +291,8 @@ const goals = [
 
 const GoalsSection = () => {
   return (
-    <section className="pt-12 pb-12 px-6 max-w-7xl mx-auto">
+    <section className="relative pt-12 pb-12 px-6 max-w-7xl mx-auto">
+      <StickerSlot name="goals" />
       <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight text-balance mb-12">
         Học SAT để{" "}
         <span
@@ -339,7 +352,8 @@ const scoreLadder = [
 
 const ScoreLadderSection = () => {
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto">
+    <section className="relative py-16 px-6 max-w-7xl mx-auto">
+      <StickerSlot name="scoreLadder" />
       <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight text-balance mb-6">
         Con bạn đang{" "}
         <span
@@ -388,7 +402,8 @@ const LocalSection = ({ variant }: { variant: ClassVariant }) => {
   const c = copy[variant];
   const BadgeIcon = c.localBadgeIcon;
   return (
-    <section className="py-12 px-6 max-w-5xl mx-auto">
+    <section className="relative py-12 px-6 max-w-5xl mx-auto">
+      <StickerSlot name="local" />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -436,7 +451,8 @@ const features = [
 
 const FeaturesSection = () => {
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto">
+    <section className="relative py-16 px-6 max-w-7xl mx-auto">
+      <StickerSlot name="features" />
       <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight text-balance mb-16">
         Lớp học{" "}
         <span
@@ -488,7 +504,8 @@ const TuitionSection = ({ variant }: { variant: ClassVariant }) => {
     },
   ];
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto">
+    <section className="relative py-16 px-6 max-w-7xl mx-auto">
+      <StickerSlot name="tuition" />
       <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight text-balance mb-6">
         Học phí{" "}
         <span
@@ -545,7 +562,8 @@ const RealExamSection = () => {
   ];
   return (
     <section className="py-24 px-6 bg-[#0f0e0e] text-[#f4efe6]">
-      <div className="max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto">
+        <StickerSlot name="realExam" />
         <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight mb-6">
           Ôn đề thật, <span className="text-[#BCCE75]">biết điểm thật.</span>
         </h2>
@@ -578,7 +596,8 @@ const RealExamSection = () => {
 
 export const TeacherSection = () => {
   return (
-    <section className="py-24 px-6 max-w-5xl mx-auto">
+    <section className="relative py-24 px-6 max-w-5xl mx-auto">
+      <StickerSlot name="teacher" />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -704,7 +723,8 @@ const SeatsSection = () => {
   const takenPct = (SEATS_TAKEN / SEATS_TOTAL) * 100;
   const droppedPct = (SEATS_DROPPED / SEATS_TOTAL) * 100;
   return (
-    <section className="pb-24 px-6 max-w-5xl mx-auto">
+    <section className="relative pb-24 px-6 max-w-5xl mx-auto">
+      <StickerSlot name="seats" />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -780,7 +800,8 @@ const HowItWorks = () => {
   ];
   return (
     <section id="how" className="py-24 px-6 bg-[#0f0e0e] text-[#f4efe6]">
-      <div className="max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto">
+        <StickerSlot name="howItWorks" />
         <h2 className="text-4xl md:text-6xl font-display font-black uppercase tracking-tight mb-16">
           Cách <span className="text-[#BCCE75]">hoạt động.</span>
         </h2>
@@ -809,7 +830,8 @@ const HowItWorks = () => {
 
 const EnrollSection = () => {
   return (
-    <section id="enroll" className="py-28 px-6">
+    <section id="enroll" className="relative py-28 px-6">
+      <StickerSlot name="enroll" />
       <div className="max-w-4xl mx-auto bg-[#DBE8FB] border-4 border-[#0f0e0e] rounded-[3rem] brutal-shadow-lg p-12 md:p-20 text-center relative overflow-hidden">
         <div className="absolute -top-10 -left-10 w-40 h-40 bg-[#BCCE75] rounded-full border-4 border-[#0f0e0e] mix-blend-overlay"></div>
         <div className="absolute -bottom-10 -right-10 w-56 h-56 bg-[#FBDAE3] rotate-45 border-4 border-[#0f0e0e] mix-blend-overlay"></div>
@@ -863,13 +885,16 @@ export default function DaNangClasses({
 }: {
   variant?: ClassVariant;
 }) {
+  // Swap or drop this to change the stickers on every slot of the page.
+  const stickers = variant === "da-nang" ? daNangStickers : undefined;
   return (
+    <StickerSetProvider set={stickers}>
     <div
       lang="vi"
-      className="min-h-screen bg-[#f4efe6] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden"
+      className="relative min-h-screen bg-grid-fade [--grid-fade-start:650px] [--grid-fade-end:1350px] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden"
     >
       <SiteNav />
-      <main>
+      <main className="relative">
         <DaNangHero variant={variant} />
         <StatsBand />
         <WhyNowSection variant={variant} />
@@ -883,8 +908,10 @@ export default function DaNangClasses({
         <SeatsSection />
         <HowItWorks />
         <EnrollSection />
+        {stickers && <StickerCredits set={stickers} />}
       </main>
       <SiteFooter />
     </div>
+    </StickerSetProvider>
   );
 }

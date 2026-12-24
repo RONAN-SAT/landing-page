@@ -92,7 +92,7 @@ const testSteps = [
 ];
 
 const Hero = () => (
-  <section className="relative pt-36 pb-16 px-6 overflow-hidden bg-grid-pattern">
+  <section className="relative pt-36 pb-16 px-6 overflow-hidden">
     <div className="max-w-5xl mx-auto text-center">
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
@@ -320,7 +320,7 @@ export default function MarchFoundationClass() {
   return (
     <div
       lang="vi"
-      className="min-h-screen bg-[#f4efe6] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden"
+      className="min-h-screen bg-grid-fade selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden"
     >
       <SiteNav />
       <main>

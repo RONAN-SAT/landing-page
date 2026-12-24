@@ -27,7 +27,7 @@ import {
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center pt-32 pb-12 overflow-hidden bg-grid-pattern">
+    <section className="relative min-h-screen flex items-center justify-center pt-32 pb-12 overflow-hidden">
       <motion.div
         animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -452,7 +452,7 @@ const CTASection = () => {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#f4efe6] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden">
+    <div className="min-h-screen bg-grid-fade [--grid-fade-start:760px] [--grid-fade-end:1500px] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden">
       <ReferralBanner />
       <SiteNav withBanner />
       <main>

@@ -17,7 +17,7 @@ const FACEBOOK_URL = "https://www.facebook.com/ronansat";
 
 const ClassesHero = () => {
   return (
-    <section className="relative pt-36 pb-20 px-6 overflow-hidden bg-grid-pattern">
+    <section className="relative pt-36 pb-20 px-6 overflow-hidden">
       <motion.div
         animate={{ y: [0, -18, 0], rotate: [0, 6, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -242,7 +242,7 @@ const EnrollSection = () => {
 
 export default function ClassesPage() {
   return (
-    <div className="min-h-screen bg-[#f4efe6] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden">
+    <div className="min-h-screen bg-grid-fade selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden">
       <SiteNav />
       <main>
         <ClassesHero />
