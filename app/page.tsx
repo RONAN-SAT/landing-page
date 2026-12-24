@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import BrandLogo from "@/components/BrandLogo";
 import SiteNav from "@/components/landing/SiteNav";
 import SiteFooter from "@/components/landing/SiteFooter";
-import ReferralBanner from "@/components/landing/ReferralBanner";
 import PricingSection from "@/components/landing/PricingSection";
 import { StarIcon } from "@/components/landing/icons";
 import { warmLearnAuth } from "@/lib/warmLearnAuth";
@@ -453,8 +452,7 @@ const CTASection = () => {
 export default function Home() {
   return (
     <div className="min-h-screen bg-grid-fade [--grid-fade-start:760px] [--grid-fade-end:1500px] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden">
-      <ReferralBanner />
-      <SiteNav withBanner />
+      <SiteNav />
       <main>
         <HeroSection />
         <MarqueeSection />

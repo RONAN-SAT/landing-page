@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import SiteNav from "@/components/landing/SiteNav";
 import SiteFooter from "@/components/landing/SiteFooter";
+import AnnouncementBanner from "@/components/landing/AnnouncementBanner";
 import { FacebookIcon } from "@/components/landing/icons";
 import { SEATS_TOTAL, SEATS_TAKEN, SEATS_DROPPED } from "@/lib/seats";
 import {
@@ -893,8 +894,14 @@ export default function DaNangClasses({
       lang="vi"
       className="relative min-h-screen bg-grid-fade [--grid-fade-start:650px] [--grid-fade-end:1350px] selection:bg-[#BCCE75] selection:text-[#0f0e0e] overflow-x-hidden"
     >
-      <SiteNav />
-      <main className="relative">
+      <AnnouncementBanner
+        href={NEW_CLASS_URL}
+        icon={CalendarClock}
+        callout="Đã bắt đầu nhận đăng ký giữ chỗ"
+      />
+      <SiteNav withBanner />
+      {/* mt-10 clears the 40px announcement banner. */}
+      <main className="relative mt-10">
         <DaNangHero variant={variant} />
         <StatsBand />
         <WhyNowSection variant={variant} />
